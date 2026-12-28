@@ -141,6 +141,49 @@ change on their own. To pick up a library fix in an existing project, use
 **Update Symbol from Library** in the Schematic Editor and **Update Footprint
 from Library** in the PCB Editor.
 
+## Recommended alternative component libraries
+
+If a part isn't in this repo, these well-maintained sources are the best
+places to get it. Treat them as sourcing, not dependencies: verify the part
+(pin numbers against footprint pads and the datasheet), then commit the
+vetted copy into this repo so boards still build even if the upstream source
+changes or disappears.
+
+Libraries you install whole:
+
+1. [Official KiCad libraries](https://www.kicad.org/libraries/download/) —
+   the best-maintained option. Community-contributed, hosted on GitLab
+   (`kicad-symbols`, `kicad-footprints`, `kicad-packages3d`), actively
+   maintained for the current KiCad version, and already shipped with your
+   KiCad install. Start here for standard packages.
+2. [SparkFun KiCad Libraries](https://github.com/sparkfun/SparkFun-KiCad-Libraries) —
+   parts SparkFun uses on its own boards, installable through KiCad's Plugin
+   and Content Manager (PCM).
+3. [Espressif KiCad Library](https://documentation.espressif.com/kicad-libraries/main/README.md) —
+   official symbols, footprints, and 3D models for ESP32 SoCs and modules,
+   targeted at KiCad 10 and installed via PCM.
+4. [Würth Elektronik KiCad Library](https://github.com/WurthElektronik/KiCad-Library) —
+   maintained by Würth's own EDA team; covers their connectors, passives,
+   magnetics, and LEDs.
+
+Per-part download services (search by manufacturer part number, download the
+symbol, footprint, and 3D model):
+
+5. [SnapMagic Search (formerly SnapEDA)](https://www.snapeda.com/) — free
+   downloads for millions of parts, with KiCad export.
+6. [Ultra Librarian](https://www.ultralibrarian.com/2025/03/20/best-snapeda-alternatives-for-cad-library-management-ulc/)
+   and [SamacSys Component Search Engine](https://componentsearchengine.com/learn-more) —
+   similarly large catalogs, free with registration. SamacSys is the source
+   behind Mouser's CAD models and takes free build requests for parts that
+   aren't modeled yet.
+7. LCSC/EasyEDA via
+   [easyeda2kicad](https://github.com/uPesy/easyeda2kicad.py) —
+   the best route when ordering assembly from JLCPCB, since it converts the
+   exact LCSC part's symbol, footprint, and 3D model to KiCad format.
+
+One to avoid building on: the DigiKey KiCad library. Older guides recommend
+it, but the repository now explicitly labels itself unmaintained.
+
 ## Adding parts
 
 1. Put the symbol in the `.kicad_sym` file for its category, and the
